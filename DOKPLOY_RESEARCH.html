@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x1f680; Dokploy - Comprehensive Research &amp; Setup Guide</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="-dokploy---comprehensive-research--setup-guide">🚀 Dokploy - Comprehensive Research &amp; Setup Guide</h1>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#what-is-dokploy">What is Dokploy?</a></li>
+<li><a href="#architecture-overview">Architecture Overview</a></li>
+<li><a href="#key-features">Key Features</a></li>
+<li><a href="#comparison-with-alternatives">Comparison with Alternatives</a></li>
+<li><a href="#server-requirements">Server Requirements</a></li>
+<li><a href="#installation-guide">Installation Guide</a></li>
+<li><a href="#use-cases">Use Cases</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#pros--cons">Pros &amp; Cons</a></li>
+<li><a href="#getting-started-checklist">Getting Started Checklist</a></li>
+</ol>
+<hr>
+<h2 id="what-is-dokploy">What is Dokploy?</h2>
+<p><strong>Dokploy</strong> is an <strong>open-source, self-hosted Platform-as-a-Service (PaaS)</strong> that simplifies the deployment and management of applications and databases. It's designed as a free alternative to:</p>
+<ul>
+<li>✨ <strong>Vercel</strong> - For frontend/fullstack deployments</li>
+<li>✨ <strong>Netlify</strong> - For JAMstack applications</li>
+<li>✨ <strong>Heroku</strong> - For general application hosting</li>
+<li>✨ <strong>Railway</strong> - For rapid deployments</li>
+</ul>
+<h3 id="-core-philosophy">🎯 Core Philosophy</h3>
+<p>Dokploy provides developers with:</p>
+<ul>
+<li><strong>Full control</strong> over their infrastructure</li>
+<li><strong>Self-hosting capabilities</strong> with no vendor lock-in</li>
+<li><strong>Ease of use</strong> similar to managed PaaS platforms</li>
+<li><strong>Cost savings</strong> compared to cloud-hosted alternatives</li>
+</ul>
+<hr>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>Dokploy's architecture is built on a <strong>modern, containerized stack</strong> with the following core components:</p>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                    DOKPLOY ARCHITECTURE                      │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   │
+│   │   Next.js    │   │  PostgreSQL  │   │    Redis     │   │
+│   │  Dashboard   │   │   Database   │   │    Queue     │   │
+│   │    (UI)      │   │   (Config)   │   │  (Builds)    │   │
+│   └──────┬───────┘   └──────┬───────┘   └──────┬───────┘   │
+│          │                  │                  │            │
+│          └──────────────────┼──────────────────┘            │
+│                             │                               │
+│   ┌─────────────────────────┴─────────────────────────┐    │
+│   │                    Traefik                         │    │
+│   │        (Reverse Proxy &amp; Load Balancer)            │    │
+│   │   - SSL/TLS Termination (Let's Encrypt)           │    │
+│   │   - Dynamic Routing                               │    │
+│   │   - Service Discovery                             │    │
+│   └─────────────────────────┬─────────────────────────┘    │
+│                             │                               │
+│   ┌─────────────────────────┴─────────────────────────┐    │
+│   │               Docker / Docker Swarm               │    │
+│   │          (Container Orchestration)                │    │
+│   └───────────────────────────────────────────────────┘    │
+│                                                              │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="component-breakdown">Component Breakdown:</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Next.js Application</strong></td>
+<td>Frontend dashboard for managing deployments, featuring SSR and client-side logic</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td>Primary database storing all configuration and operational data</td>
+</tr>
+<tr>
+<td><strong>Redis</strong></td>
+<td>Manages deployment queues, handles concurrency and job scheduling</td>
+</tr>
+<tr>
+<td><strong>Traefik</strong></td>
+<td>Reverse proxy, load balancer, and automatic SSL certificate management</td>
+</tr>
+<tr>
+<td><strong>Docker</strong></td>
+<td>Container runtime for application deployment and isolation</td>
+</tr>
+<tr>
+<td><strong>Docker Swarm</strong></td>
+<td>Multi-node orchestration for scaling applications (optional)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="key-features">Key Features</h2>
+<h3 id="-application-deployment">🔧 Application Deployment</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multi-Language Support</strong></td>
+<td>Node.js, PHP, Python, Go, Ruby, and more</td>
+</tr>
+<tr>
+<td><strong>Flexible Build Options</strong></td>
+<td>Nixpacks, Heroku Buildpacks, or custom Dockerfile</td>
+</tr>
+<tr>
+<td><strong>Docker Compose</strong></td>
+<td>Native support for complex multi-container applications</td>
+</tr>
+<tr>
+<td><strong>Git Integration</strong></td>
+<td>Direct deployment from GitHub, GitLab, Bitbucket</td>
+</tr>
+<tr>
+<td><strong>Automatic Deployments</strong></td>
+<td>Webhooks trigger deployments on code push</td>
+</tr>
+</tbody>
+</table>
+<h3 id="️-database-management">🗄️ Database Management</h3>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td>Full support with automated backups</td>
+</tr>
+<tr>
+<td><strong>MySQL</strong></td>
+<td>Full support with automated backups</td>
+</tr>
+<tr>
+<td><strong>MongoDB</strong></td>
+<td>Full support with automated backups</td>
+</tr>
+<tr>
+<td><strong>MariaDB</strong></td>
+<td>Full support with automated backups</td>
+</tr>
+<tr>
+<td><strong>Redis</strong></td>
+<td>Full support for caching and queues</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-security--networking">🔐 Security &amp; Networking</h3>
+<ul>
+<li>✅ <strong>Automatic SSL/TLS</strong> via Let's Encrypt</li>
+<li>✅ <strong>Custom Domain Management</strong> through Traefik</li>
+<li>✅ <strong>Role-Based Access Control (RBAC)</strong> for teams</li>
+<li>✅ <strong>Secure Backups</strong> to S3-compatible storage</li>
+</ul>
+<h3 id="-monitoring--observability">📊 Monitoring &amp; Observability</h3>
+<ul>
+<li>📈 <strong>Real-time Metrics</strong>: CPU, Memory, Storage, Network</li>
+<li>📝 <strong>Centralized Logs</strong>: View logs from all applications</li>
+<li>🔔 <strong>Notifications</strong>: Slack, Discord, Telegram, Email</li>
+</ul>
+<h3 id="-scaling--multi-server">🚀 Scaling &amp; Multi-Server</h3>
+<ul>
+<li><strong>Docker Swarm Support</strong>: Scale to multiple nodes</li>
+<li><strong>Multi-Server Deployment</strong>: Deploy to remote servers</li>
+<li><strong>Zero Configuration</strong>: Effortless remote deployments</li>
+</ul>
+<h3 id="-templates-one-click-deploy">🎨 Templates (One-Click Deploy)</h3>
+<p>Pre-configured templates for popular open-source tools:</p>
+<ul>
+<li>Supabase</li>
+<li><a href="http://Cal.com">Cal.com</a></li>
+<li>PocketBase</li>
+<li>Plausible Analytics</li>
+<li>And many more...</li>
+</ul>
+<hr>
+<h2 id="comparison-with-alternatives">Comparison with Alternatives</h2>
+<h3 id="dokploy-vs-coolify-vs-caprover">Dokploy vs Coolify vs CapRover</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Dokploy</th>
+<th>Coolify</th>
+<th>CapRover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>UI/UX</strong></td>
+<td>Modern, clean</td>
+<td>User-friendly, beginner-focused</td>
+<td>Functional, dated</td>
+</tr>
+<tr>
+<td><strong>Docker Compose</strong></td>
+<td>Native support</td>
+<td>Supported</td>
+<td>Limited (overrides needed)</td>
+</tr>
+<tr>
+<td><strong>Swarm Support</strong></td>
+<td>✅ Full</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td><strong>SSL Automation</strong></td>
+<td>✅ Let's Encrypt</td>
+<td>✅ Let's Encrypt</td>
+<td>✅ Let's Encrypt</td>
+</tr>
+<tr>
+<td><strong>One-Click Apps</strong></td>
+<td>✅ Templates</td>
+<td>✅ Templates</td>
+<td>✅ Marketplace</td>
+</tr>
+<tr>
+<td><strong>API/CLI</strong></td>
+<td>✅ Full</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td><strong>Monitoring</strong></td>
+<td>✅ Comprehensive</td>
+<td>✅ Basic</td>
+<td>❌ Limited</td>
+</tr>
+<tr>
+<td><strong>Learning Curve</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>GitHub Stars</strong></td>
+<td>~15K+</td>
+<td>~35K+</td>
+<td>~12K+</td>
+</tr>
+<tr>
+<td><strong>Best For</strong></td>
+<td>Docker-centric, modern deployments</td>
+<td>Beginners, Heroku migrants</td>
+<td>One-click apps, simplicity</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-to-choose-dokploy">When to Choose Dokploy?</h3>
+<ul>
+<li>✅ You need <strong>robust Docker Compose</strong> support</li>
+<li>✅ You want <strong>comprehensive monitoring</strong> out of the box</li>
+<li>✅ You prefer a <strong>modern, API-first</strong> approach</li>
+<li>✅ You need <strong>Docker Swarm</strong> for multi-node scaling</li>
+<li>✅ You want a <strong>Vercel/Netlify-like</strong> self-hosted experience</li>
+</ul>
+<hr>
+<h2 id="server-requirements">Server Requirements</h2>
+<h3 id="minimum-requirements-basic-usage">Minimum Requirements (Basic Usage)</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Minimum</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAM</strong></td>
+<td>2GB</td>
+<td>1GB bare minimum</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>1 core</td>
+<td>Dual-core recommended</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td>20GB</td>
+<td>SSD recommended</td>
+</tr>
+<tr>
+<td><strong>OS</strong></td>
+<td>Linux</td>
+<td>Ubuntu 22.04/24.04 LTS preferred</td>
+</tr>
+</tbody>
+</table>
+<h3 id="recommended-requirements-production">Recommended Requirements (Production)</h3>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Recommended</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAM</strong></td>
+<td>4GB</td>
+<td>For comfortable operation</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>2 cores</td>
+<td>Better build performance</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td>40GB SSD</td>
+<td>Room for Docker images</td>
+</tr>
+</tbody>
+</table>
+<h3 id="enterpriselarge-scale">Enterprise/Large Scale</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>RAM</th>
+<th>CPU</th>
+<th>Storage</th>
+<th>Containers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Production</strong></td>
+<td>8GB</td>
+<td>4 vCPU</td>
+<td>100GB NVMe</td>
+<td>50+ microservices</td>
+</tr>
+<tr>
+<td><strong>Enterprise</strong></td>
+<td>32GB</td>
+<td>16 vCPU</td>
+<td>1TB RAID</td>
+<td>300+ containers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="supported-operating-systems">Supported Operating Systems</h3>
+<p>✅ Ubuntu 24.04 LTS, 23.10, 22.04 LTS, 20.04 LTS, 18.04 LTS<br>
+✅ Debian 12, 11, 10<br>
+✅ Fedora 40<br>
+✅ CentOS 9, 8</p>
+<h3 id="required-ports">Required Ports</h3>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>22</strong></td>
+<td>SSH Access</td>
+</tr>
+<tr>
+<td><strong>80</strong></td>
+<td>HTTP Traffic</td>
+</tr>
+<tr>
+<td><strong>443</strong></td>
+<td>HTTPS Traffic</td>
+</tr>
+<tr>
+<td><strong>3000</strong></td>
+<td>Dokploy Dashboard</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="installation-guide">Installation Guide</h2>
+<h3 id="prerequisites-checklist">Prerequisites Checklist</h3>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> VPS with minimum 2GB RAM</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Fresh Linux installation (Ubuntu 22.04+ recommended)</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Root or sudo access</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> SSH access configured</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Domain name (optional but recommended)</li>
+</ul>
+<h3 id="quick-installation">Quick Installation</h3>
+<pre><code class="language-bash"><span class="hljs-comment"># 1. Connect to your server</span>
+ssh root@your-server-ip
+
+<span class="hljs-comment"># 2. Update system packages</span>
+sudo apt update &amp;&amp; sudo apt upgrade -y
+
+<span class="hljs-comment"># 3. Install curl (if not present)</span>
+sudo apt install curl -y
+
+<span class="hljs-comment"># 4. Run the Dokploy installation script</span>
+curl -sSL https://dokploy.com/install.sh | sh
+
+<span class="hljs-comment"># Installation takes approximately 3-5 minutes</span>
+</code></pre>
+<h3 id="post-installation-steps">Post-Installation Steps</h3>
+<ol>
+<li><strong>Access Dashboard</strong>: Navigate to <code>http://your-server-ip:3000</code></li>
+<li><strong>Create Admin Account</strong>: Enter email and strong password</li>
+<li><strong>Configure Domain (Optional)</strong>:
+<ul>
+<li>Add DNS A record pointing to server IP</li>
+<li>Configure in Dokploy &gt; Settings &gt; Web Server</li>
+<li>Enable HTTPS</li>
+</ul>
+</li>
+</ol>
+<h3 id="firewall-configuration-ufw">Firewall Configuration (UFW)</h3>
+<pre><code class="language-bash"><span class="hljs-comment"># Allow required ports</span>
+sudo ufw allow 22/tcp    <span class="hljs-comment"># SSH</span>
+sudo ufw allow 80/tcp    <span class="hljs-comment"># HTTP</span>
+sudo ufw allow 443/tcp   <span class="hljs-comment"># HTTPS</span>
+sudo ufw allow 3000/tcp  <span class="hljs-comment"># Dokploy UI</span>
+
+<span class="hljs-comment"># Enable firewall</span>
+sudo ufw <span class="hljs-built_in">enable</span>
+</code></pre>
+<hr>
+<h2 id="use-cases">Use Cases</h2>
+<h3 id="1--full-stack-application-hosting">1. 🌐 Full-Stack Application Hosting</h3>
+<p>Deploy frontend (React, Vue, Next.js) and backend (Node.js, Python, Go) on the same server with databases.</p>
+<h3 id="2--cicd-pipeline">2. 🔄 CI/CD Pipeline</h3>
+<p>Automated deployments triggered by Git webhooks - push code, Dokploy builds and deploys.</p>
+<h3 id="3--self-hosted-analytics--tools">3. 📊 Self-Hosted Analytics &amp; Tools</h3>
+<p>Deploy Plausible, Umami, or other analytics tools using one-click templates.</p>
+<h3 id="4--team-development-environment">4. 🏢 Team Development Environment</h3>
+<p>Staging environments with role-based access for development teams.</p>
+<h3 id="5--cost-effective-alternative">5. 💰 Cost-Effective Alternative</h3>
+<p>Replace expensive Vercel/Heroku bills with a $5-10/month VPS.</p>
+<h3 id="6--data-sovereignty">6. 🔒 Data Sovereignty</h3>
+<p>Keep all data on your own infrastructure, no third-party access.</p>
+<hr>
+<h2 id="pricing">Pricing</h2>
+<h3 id="self-hosted-open-source">Self-Hosted (Open Source)</h3>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open Source</strong></td>
+<td><strong>FREE</strong></td>
+<td>All features, unlimited servers, community support</td>
+</tr>
+</tbody>
+</table>
+<h3 id="managed-dokploy-cloud">Managed (Dokploy Cloud)</h3>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Price</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cloud Plan</strong></td>
+<td>$4.50/month</td>
+<td>Managed UI hosting, unlimited deployments, priority support</td>
+</tr>
+<tr>
+<td><strong>Enterprise</strong></td>
+<td>Custom</td>
+<td>SLA, custom solutions, private labeling</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="pros--cons">Pros &amp; Cons</h2>
+<h3 id="-pros">✅ Pros</h3>
+<ol>
+<li><strong>Completely Free &amp; Open Source</strong> - No hidden costs</li>
+<li><strong>Excellent Docker Compose Support</strong> - Native integration</li>
+<li><strong>Modern Dashboard</strong> - Clean, intuitive UI</li>
+<li><strong>Comprehensive Monitoring</strong> - Real-time metrics built-in</li>
+<li><strong>Multi-Node Scaling</strong> - Docker Swarm support</li>
+<li><strong>Strong API/CLI</strong> - Automation-friendly</li>
+<li><strong>Active Development</strong> - Regular updates and improvements</li>
+<li><strong>One-Click Templates</strong> - Quick deployment of popular tools</li>
+<li><strong>Full Data Control</strong> - Self-hosted, no vendor lock-in</li>
+</ol>
+<h3 id="️-cons">⚠️ Cons</h3>
+<ol>
+<li><strong>Documentation</strong> - Can be improved in some areas</li>
+<li><strong>Maturity</strong> - Newer than competitors like Coolify</li>
+<li><strong>Community Size</strong> - Smaller than some alternatives</li>
+<li><strong>Enterprise Features</strong> - Still developing RBAC, SSO</li>
+<li><strong>Learning Curve</strong> - Basic Docker knowledge helpful</li>
+</ol>
+<hr>
+<h2 id="getting-started-checklist">Getting Started Checklist</h2>
+<h3 id="phase-1-infrastructure-setup">Phase 1: Infrastructure Setup</h3>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Choose VPS provider (Hetzner, DigitalOcean, Linode, AWS)</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Provision server with recommended specs</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Configure SSH access</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Point domain to server IP</li>
+</ul>
+<h3 id="phase-2-dokploy-installation">Phase 2: Dokploy Installation</h3>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Run installation script</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Create admin account</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Configure domain and SSL</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Set up backup destinations</li>
+</ul>
+<h3 id="phase-3-first-deployment">Phase 3: First Deployment</h3>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Connect Git repository</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Configure build settings</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Deploy first application</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Set up monitoring alerts</li>
+</ul>
+<h3 id="phase-4-production-readiness">Phase 4: Production Readiness</h3>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Configure automated backups</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Set up notification channels</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Create team accounts with roles</li>
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"type="checkbox"> Document deployment procedures</li>
+</ul>
+<hr>
+<h2 id="useful-resources">Useful Resources</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Official Website</strong></td>
+<td><a href="https://dokploy.com">https://dokploy.com</a></td>
+</tr>
+<tr>
+<td><strong>Documentation</strong></td>
+<td><a href="https://docs.dokploy.com">https://docs.dokploy.com</a></td>
+</tr>
+<tr>
+<td><strong>GitHub Repository</strong></td>
+<td><a href="https://github.com/Dokploy/dokploy">https://github.com/Dokploy/dokploy</a></td>
+</tr>
+<tr>
+<td><strong>Discord Community</strong></td>
+<td><a href="https://discord.gg/dokploy">https://discord.gg/dokploy</a></td>
+</tr>
+<tr>
+<td><strong>Templates Library</strong></td>
+<td><a href="https://dokploy.com/templates">https://dokploy.com/templates</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="quick-commands-reference">Quick Commands Reference</h2>
+<pre><code class="language-bash"><span class="hljs-comment"># Install Dokploy</span>
+curl -sSL https://dokploy.com/install.sh | sh
+
+<span class="hljs-comment"># Check Dokploy status</span>
+docker ps | grep dokploy
+
+<span class="hljs-comment"># View Dokploy logs</span>
+docker logs dokploy -f
+
+<span class="hljs-comment"># Restart Dokploy</span>
+docker restart dokploy
+
+<span class="hljs-comment"># Update Dokploy</span>
+curl -sSL https://dokploy.com/install.sh | sh
+</code></pre>
+<hr>
+<p><em>Last Updated: February 2026</em>
+<em>Created for reference and learning purposes</em></p>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>
